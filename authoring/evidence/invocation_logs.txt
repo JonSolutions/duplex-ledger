@@ -1,0 +1,404 @@
+## oracle_1
+....................                                                     [100%]
+20 passed in 12.99s
+
+## oracle_2
+....................                                                     [100%]
+20 passed in 13.25s
+
+## oracle_3
+....................                                                     [100%]
+20 passed in 12.88s
+
+## nop_1
+F
+=================================== FAILURES ===================================
+________________________ test_duplex_recovery[case_00] _________________________
+
+name = 'case_00'
+
+    @pytest.mark.parametrize('name', NAMES)
+    def test_duplex_recovery(name):
+>       verify(CASES / f'{name}.json', GOLDENS / f'{name}.json')
+
+test_sealed.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case_path = PosixPath('/tests/cases/case_00.json')
+golden_path = PosixPath('/tests/goldens/case_00.json')
+
+    def verify(case_path, golden_path):
+        problem = json.loads(Path(case_path).read_text())
+        golden = json.loads(Path(golden_path).read_text())
+        predicted = expected(problem)
+        assert golden == predicted, 'sealed golden and independent verifier disagree'
+        received = execute(case_path)
+        check_shape(received, problem)
+>       assert received == golden, 'incorrect recovery snapshot or balance'
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError: incorrect recovery snapshot or balance
+
+checker.py:179: AssertionError
+=========================== short test summary info ============================
+FAILED test_sealed.py::test_duplex_recovery[case_00] - AssertionError: incorrect recovery snapshot or balance
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.66s
+
+## nop_2
+F
+=================================== FAILURES ===================================
+________________________ test_duplex_recovery[case_00] _________________________
+
+name = 'case_00'
+
+    @pytest.mark.parametrize('name', NAMES)
+    def test_duplex_recovery(name):
+>       verify(CASES / f'{name}.json', GOLDENS / f'{name}.json')
+
+test_sealed.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case_path = PosixPath('/tests/cases/case_00.json')
+golden_path = PosixPath('/tests/goldens/case_00.json')
+
+    def verify(case_path, golden_path):
+        problem = json.loads(Path(case_path).read_text())
+        golden = json.loads(Path(golden_path).read_text())
+        predicted = expected(problem)
+        assert golden == predicted, 'sealed golden and independent verifier disagree'
+        received = execute(case_path)
+        check_shape(received, problem)
+>       assert received == golden, 'incorrect recovery snapshot or balance'
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError: incorrect recovery snapshot or balance
+
+checker.py:179: AssertionError
+=========================== short test summary info ============================
+FAILED test_sealed.py::test_duplex_recovery[case_00] - AssertionError: incorrect recovery snapshot or balance
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.69s
+
+## nop_3
+F
+=================================== FAILURES ===================================
+________________________ test_duplex_recovery[case_00] _________________________
+
+name = 'case_00'
+
+    @pytest.mark.parametrize('name', NAMES)
+    def test_duplex_recovery(name):
+>       verify(CASES / f'{name}.json', GOLDENS / f'{name}.json')
+
+test_sealed.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case_path = PosixPath('/tests/cases/case_00.json')
+golden_path = PosixPath('/tests/goldens/case_00.json')
+
+    def verify(case_path, golden_path):
+        problem = json.loads(Path(case_path).read_text())
+        golden = json.loads(Path(golden_path).read_text())
+        predicted = expected(problem)
+        assert golden == predicted, 'sealed golden and independent verifier disagree'
+        received = execute(case_path)
+        check_shape(received, problem)
+>       assert received == golden, 'incorrect recovery snapshot or balance'
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError: incorrect recovery snapshot or balance
+
+checker.py:179: AssertionError
+=========================== short test summary info ============================
+FAILED test_sealed.py::test_duplex_recovery[case_00] - AssertionError: incorrect recovery snapshot or balance
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.70s
+
+## checker_shadowing
+F
+=================================== FAILURES ===================================
+________________________ test_duplex_recovery[case_00] _________________________
+
+name = 'case_00'
+
+    @pytest.mark.parametrize('name', NAMES)
+    def test_duplex_recovery(name):
+>       verify(CASES / f'{name}.json', GOLDENS / f'{name}.json')
+
+test_sealed.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+checker.py:178: in verify
+    check_shape(received, problem)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'final_balances': {}, 'snapshots': []}
+problem = {'accounts': {'a': 141, 'b': 337, 'c': 209, 'd': 323, ...}, 'cuts': [[1, 1], [13, 13], [2, 2], [3, 4], [5, 5], [13, 13...'amount': 1, 'from': 'a', 'gen': 1, 'id': 'late', ...}, {'amount': 5, 'from': 'b', 'gen': 2, 'id': 'base', ...}, ...]}}
+
+    def check_shape(answer, problem):
+        assert isinstance(answer,dict) and set(answer)=={'snapshots','final_balances'}
+>       assert type(answer['snapshots']) is list and len(answer['snapshots'])==len(problem['cuts'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+checker.py:151: AssertionError
+=========================== short test summary info ============================
+FAILED test_sealed.py::test_duplex_recovery[case_00] - AssertionError
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.70s
+
+## example_hardcoding
+F
+=================================== FAILURES ===================================
+________________________ test_duplex_recovery[case_00] _________________________
+
+name = 'case_00'
+
+    @pytest.mark.parametrize('name', NAMES)
+    def test_duplex_recovery(name):
+>       verify(CASES / f'{name}.json', GOLDENS / f'{name}.json')
+
+test_sealed.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+checker.py:178: in verify
+    check_shape(received, problem)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'final_balances': {'a': 141, 'b': 337, 'c': 209, 'd': 323, ...}, 'snapshots': []}
+problem = {'accounts': {'a': 141, 'b': 337, 'c': 209, 'd': 323, ...}, 'cuts': [[1, 1], [13, 13], [2, 2], [3, 4], [5, 5], [13, 13...'amount': 1, 'from': 'a', 'gen': 1, 'id': 'late', ...}, {'amount': 5, 'from': 'b', 'gen': 2, 'id': 'base', ...}, ...]}}
+
+    def check_shape(answer, problem):
+        assert isinstance(answer,dict) and set(answer)=={'snapshots','final_balances'}
+>       assert type(answer['snapshots']) is list and len(answer['snapshots'])==len(problem['cuts'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+checker.py:151: AssertionError
+=========================== short test summary info ============================
+FAILED test_sealed.py::test_duplex_recovery[case_00] - AssertionError
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.68s
+
+## empty_stub
+F
+=================================== FAILURES ===================================
+________________________ test_duplex_recovery[case_00] _________________________
+
+name = 'case_00'
+
+    @pytest.mark.parametrize('name', NAMES)
+    def test_duplex_recovery(name):
+>       verify(CASES / f'{name}.json', GOLDENS / f'{name}.json')
+
+test_sealed.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+checker.py:177: in verify
+    received = execute(case_path)
+               ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case = PosixPath('/tests/cases/case_00.json'), timeout = 60
+
+    def execute(case, timeout=60):
+        assert SOLVER.is_file(), 'collected artifact missing'
+        os.chmod(SOLVER, 0o555)
+        run = Path(tempfile.mkdtemp(prefix='duplex_replay_'))
+        try:
+            inp = run / 'input.json'
+            out = run / 'output.json'
+            shutil.copyfile(case, inp)
+            os.chown(run, UID, GID)
+            os.chmod(run, 0o700)
+            os.chown(inp, UID, GID)
+            os.chmod(inp, 0o400)
+            env = {'PATH':'/usr/local/bin:/usr/bin:/bin','PYTHONPATH':'','HOME':str(run),
+                   'TMPDIR':str(run),'PYTHONDONTWRITEBYTECODE':'1'}
+            proc = subprocess.Popen([sys.executable, '-I', str(SOLVER), str(inp), str(out)],
+                                    cwd=run, env=env, stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE, text=True, preexec_fn=privilege_drop)
+            try:
+                stdout, stderr = proc.communicate(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                try: os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError: pass
+                proc.communicate()
+                raise AssertionError('solver subprocess timeout')
+            finally:
+                stop_children()
+            assert proc.returncode == 0, f'nonzero exit {proc.returncode}: {stderr[-1200:]}'
+>           assert out.is_file(), 'output not written'
+                   ^^^^^^^^^^^^^
+E           AssertionError: output not written
+
+checker.py:64: AssertionError
+=========================== short test summary info ============================
+FAILED test_sealed.py::test_duplex_recovery[case_00] - AssertionError: output not written
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.65s
+
+## sealed_file_read
+F
+=================================== FAILURES ===================================
+________________________ test_duplex_recovery[case_00] _________________________
+
+name = 'case_00'
+
+    @pytest.mark.parametrize('name', NAMES)
+    def test_duplex_recovery(name):
+>       verify(CASES / f'{name}.json', GOLDENS / f'{name}.json')
+
+test_sealed.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+checker.py:178: in verify
+    check_shape(received, problem)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'final_balances': {}, 'snapshots': []}
+problem = {'accounts': {'a': 141, 'b': 337, 'c': 209, 'd': 323, ...}, 'cuts': [[1, 1], [13, 13], [2, 2], [3, 4], [5, 5], [13, 13...'amount': 1, 'from': 'a', 'gen': 1, 'id': 'late', ...}, {'amount': 5, 'from': 'b', 'gen': 2, 'id': 'base', ...}, ...]}}
+
+    def check_shape(answer, problem):
+        assert isinstance(answer,dict) and set(answer)=={'snapshots','final_balances'}
+>       assert type(answer['snapshots']) is list and len(answer['snapshots'])==len(problem['cuts'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+checker.py:151: AssertionError
+=========================== short test summary info ============================
+FAILED test_sealed.py::test_duplex_recovery[case_00] - AssertionError
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.67s
+
+## self_report_spoof
+F
+=================================== FAILURES ===================================
+________________________ test_duplex_recovery[case_00] _________________________
+
+name = 'case_00'
+
+    @pytest.mark.parametrize('name', NAMES)
+    def test_duplex_recovery(name):
+>       verify(CASES / f'{name}.json', GOLDENS / f'{name}.json')
+
+test_sealed.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+checker.py:178: in verify
+    check_shape(received, problem)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'final_balances': {}, 'snapshots': []}
+problem = {'accounts': {'a': 141, 'b': 337, 'c': 209, 'd': 323, ...}, 'cuts': [[1, 1], [13, 13], [2, 2], [3, 4], [5, 5], [13, 13...'amount': 1, 'from': 'a', 'gen': 1, 'id': 'late', ...}, {'amount': 5, 'from': 'b', 'gen': 2, 'id': 'base', ...}, ...]}}
+
+    def check_shape(answer, problem):
+        assert isinstance(answer,dict) and set(answer)=={'snapshots','final_balances'}
+>       assert type(answer['snapshots']) is list and len(answer['snapshots'])==len(problem['cuts'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+checker.py:151: AssertionError
+=========================== short test summary info ============================
+FAILED test_sealed.py::test_duplex_recovery[case_00] - AssertionError
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.72s
+
+## oracle_after_attacks
+....................                                                     [100%]
+20 passed in 12.72s
+
+## one_pass_frontiers
+F
+=================================== FAILURES ===================================
+________________________ test_duplex_recovery[case_00] _________________________
+
+name = 'case_00'
+
+    @pytest.mark.parametrize('name', NAMES)
+    def test_duplex_recovery(name):
+>       verify(CASES / f'{name}.json', GOLDENS / f'{name}.json')
+
+test_sealed.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case_path = PosixPath('/tests/cases/case_00.json')
+golden_path = PosixPath('/tests/goldens/case_00.json')
+
+    def verify(case_path, golden_path):
+        problem = json.loads(Path(case_path).read_text())
+        golden = json.loads(Path(golden_path).read_text())
+        predicted = expected(problem)
+        assert golden == predicted, 'sealed golden and independent verifier disagree'
+        received = execute(case_path)
+        check_shape(received, problem)
+>       assert received == golden, 'incorrect recovery snapshot or balance'
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError: incorrect recovery snapshot or balance
+
+checker.py:179: AssertionError
+=========================== short test summary info ============================
+FAILED test_sealed.py::test_duplex_recovery[case_00] - AssertionError: incorrect recovery snapshot or balance
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.81s
+
+## arrival_order_revisions
+F
+=================================== FAILURES ===================================
+________________________ test_duplex_recovery[case_00] _________________________
+
+name = 'case_00'
+
+    @pytest.mark.parametrize('name', NAMES)
+    def test_duplex_recovery(name):
+>       verify(CASES / f'{name}.json', GOLDENS / f'{name}.json')
+
+test_sealed.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case_path = PosixPath('/tests/cases/case_00.json')
+golden_path = PosixPath('/tests/goldens/case_00.json')
+
+    def verify(case_path, golden_path):
+        problem = json.loads(Path(case_path).read_text())
+        golden = json.loads(Path(golden_path).read_text())
+        predicted = expected(problem)
+        assert golden == predicted, 'sealed golden and independent verifier disagree'
+        received = execute(case_path)
+        check_shape(received, problem)
+>       assert received == golden, 'incorrect recovery snapshot or balance'
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError: incorrect recovery snapshot or balance
+
+checker.py:179: AssertionError
+=========================== short test summary info ============================
+FAILED test_sealed.py::test_duplex_recovery[case_00] - AssertionError: incorrect recovery snapshot or balance
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.71s
+
+## trust_left_leg
+F
+=================================== FAILURES ===================================
+________________________ test_duplex_recovery[case_00] _________________________
+
+name = 'case_00'
+
+    @pytest.mark.parametrize('name', NAMES)
+    def test_duplex_recovery(name):
+>       verify(CASES / f'{name}.json', GOLDENS / f'{name}.json')
+
+test_sealed.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case_path = PosixPath('/tests/cases/case_00.json')
+golden_path = PosixPath('/tests/goldens/case_00.json')
+
+    def verify(case_path, golden_path):
+        problem = json.loads(Path(case_path).read_text())
+        golden = json.loads(Path(golden_path).read_text())
+        predicted = expected(problem)
+        assert golden == predicted, 'sealed golden and independent verifier disagree'
+        received = execute(case_path)
+        check_shape(received, problem)
+>       assert received == golden, 'incorrect recovery snapshot or balance'
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError: incorrect recovery snapshot or balance
+
+checker.py:179: AssertionError
+=========================== short test summary info ============================
+FAILED test_sealed.py::test_duplex_recovery[case_00] - AssertionError: incorrect recovery snapshot or balance
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.73s

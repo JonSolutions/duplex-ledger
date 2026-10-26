@@ -1,0 +1,15 @@
+{
+  "reference_seconds": [
+    0.1494,
+    0.1692,
+    0.1113
+  ],
+  "platform": "local Python 3.13; not official Python 3.12 Docker",
+  "lane_lengths": [
+    6000,
+    6000
+  ],
+  "cuts": 40,
+  "distinct_pairs": 1500,
+  "subprocess_time_limit_seconds": 60
+}

@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = ["/app/duplex.py"]
+
+[task]
+name = "afterquery/duplex-ledger-repair"
+version = "1.0.0"
+description = "Repair paired settlement journals where mutual durability fences and out-of-order transaction revisions jointly determine the recovered ledger state."
+authors = [{ name = "Eric Ung", email = "ung310735@gmail.com" }]
+keywords = ["durability", "journal-recovery", "revision-consistency", "systems", "algorithms"]
+
+[metadata]
+author_name = "Eric Ung"
+author_email = "ung310735@gmail.com"
+author_organization = "Independent Researcher"
+author_profile = ""
+conflicts_of_interest = "None"
+domain = "software"
+field = "systems"
+subfield = "Durable journal replay and versioned replicated state"
+category = "Software"
+subcategory = "Systems"
+subdomains = ["Systems", "Algorithms"]
+tags = ["durability", "journal-recovery", "revision-consistency", "replay", "invariants"]
+expert_time_estimate_hours = 9
+relevant_experience = "Reasoning about crash-consistent journal recovery, cross-replica durability watermarks, revision-scoped event reduction, and independent event-trace testing."
+difficulty_explanation = "A correct repair must find the greatest mutually stable pair of lane prefixes when removing one suffix can invalidate a fence on the other lane. It must then resolve the highest generation of each transaction across both prefixes without confusing physical append order with revision priority, applying void and conflict precedence before materializing each transfer exactly once. One-pass clipping, latest-record-wins reduction, and unilateral posting each pass simple examples but fail when fences, out-of-order generations, and revised legs interact. The task is small enough for complete local diagnostic tests and a clear reference implementation; difficulty comes from maintaining both invariants together, not from input size."
+solution_explanation = "Precompute each lane's maximum opposite-prefix requirement by position. Starting from each requested cut, repeatedly lower the prefixes to the last positions whose accumulated fence requirements fit the current opposite prefix. For the resulting pair, scan each accepted lane into last records keyed by transaction name and generation while computing the global highest generation per name. For each name, examine only that generation's final record in each lane, then apply void, missing-leg, payload-mismatch, or matched-post logic in that order. Materialize each matched transfer once, retaining positions for audit."
+verification_explanation = "A separate root-owned test image independently computes stable frontiers by repeated direct scans and effective transaction records by reverse lane walks, checks schema and global conservation, and compares every snapshot from twenty deterministically generated sealed cases with independent goldens. The submitted single-file program executes as an unprivileged uid in an isolated temporary directory. Tests check repeated cuts, cascading fences, generation reordering, voids, duplicate legs, mismatches, positive and negative initial balances, and realistic mixed cases. All cases must pass for binary reward one."
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 10800.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0

@@ -1,0 +1,11 @@
+{
+  "randomized_cases": 1000,
+  "brute_force_frontier_checks": 1000,
+  "fixed_sealed_cases": 20,
+  "large_dimensions": [
+    6000,
+    6000,
+    40
+  ],
+  "generator_seed": 982377
+}

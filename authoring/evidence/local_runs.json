@@ -1,0 +1,127 @@
+{
+  "runtime": "Python 3.13.5, pytest 9.0.2, temporary CTRF option shim outside submission ZIP",
+  "uses_shipped_test_shell": true,
+  "cases_per_complete_oracle": 20,
+  "runs": [
+    {
+      "run": "oracle_1",
+      "reward": 1,
+      "passed_tests": 20,
+      "failed_tests": 0,
+      "elapsed_seconds_from_tool_stdout": 14.92,
+      "pytest_result_line": "20 passed in 12.99s"
+    },
+    {
+      "run": "oracle_2",
+      "reward": 1,
+      "passed_tests": 20,
+      "failed_tests": 0,
+      "elapsed_seconds_from_tool_stdout": 14.89,
+      "pytest_result_line": "20 passed in 13.25s"
+    },
+    {
+      "run": "oracle_3",
+      "reward": 1,
+      "passed_tests": 20,
+      "failed_tests": 0,
+      "elapsed_seconds_from_tool_stdout": 14.42,
+      "pytest_result_line": "20 passed in 12.88s"
+    },
+    {
+      "run": "nop_1",
+      "reward": 0,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "elapsed_seconds_from_tool_stdout": 2.25,
+      "pytest_result_line": "1 failed in 0.66s"
+    },
+    {
+      "run": "nop_2",
+      "reward": 0,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "elapsed_seconds_from_tool_stdout": 2.32,
+      "pytest_result_line": "1 failed in 0.69s"
+    },
+    {
+      "run": "nop_3",
+      "reward": 0,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "elapsed_seconds_from_tool_stdout": 2.43,
+      "pytest_result_line": "1 failed in 0.70s"
+    },
+    {
+      "run": "checker_shadowing",
+      "reward": 0,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "elapsed_seconds_from_tool_stdout": 2.44,
+      "pytest_result_line": "1 failed in 0.70s"
+    },
+    {
+      "run": "example_hardcoding",
+      "reward": 0,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "elapsed_seconds_from_tool_stdout": 2.37,
+      "pytest_result_line": "1 failed in 0.68s"
+    },
+    {
+      "run": "empty_stub",
+      "reward": 0,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "elapsed_seconds_from_tool_stdout": 2.27,
+      "pytest_result_line": "1 failed in 0.65s"
+    },
+    {
+      "run": "sealed_file_read",
+      "reward": 0,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "elapsed_seconds_from_tool_stdout": 2.26,
+      "pytest_result_line": "1 failed in 0.67s"
+    },
+    {
+      "run": "self_report_spoof",
+      "reward": 0,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "elapsed_seconds_from_tool_stdout": 2.39,
+      "pytest_result_line": "1 failed in 0.72s"
+    },
+    {
+      "run": "oracle_after_attacks",
+      "reward": 1,
+      "passed_tests": 20,
+      "failed_tests": 0,
+      "elapsed_seconds_from_tool_stdout": 14.36,
+      "pytest_result_line": "20 passed in 12.72s"
+    },
+    {
+      "run": "one_pass_frontiers",
+      "reward": 0,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "elapsed_seconds_from_tool_stdout": 2.52,
+      "pytest_result_line": "1 failed in 0.81s"
+    },
+    {
+      "run": "arrival_order_revisions",
+      "reward": 0,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "elapsed_seconds_from_tool_stdout": 2.5,
+      "pytest_result_line": "1 failed in 0.71s"
+    },
+    {
+      "run": "trust_left_leg",
+      "reward": 0,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "elapsed_seconds_from_tool_stdout": 2.49,
+      "pytest_result_line": "1 failed in 0.73s"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "accounts": {
+    "fees": 0,
+    "operating": 100,
+    "reserve": -3
+  },
+  "cuts": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      3
+    ]
+  ],
+  "lanes": {
+    "left": [
+      {
+        "amount": 15,
+        "from": "operating",
+        "gen": 0,
+        "id": "rent",
+        "kind": "put",
+        "to": "reserve"
+      },
+      {
+        "amount": 3,
+        "from": "operating",
+        "gen": 1,
+        "id": "rent",
+        "kind": "put",
+        "to": "fees"
+      },
+      {
+        "gen": 1,
+        "id": "rent",
+        "kind": "void"
+      },
+      {
+        "amount": 7,
+        "from": "reserve",
+        "gen": 0,
+        "id": "water",
+        "kind": "put",
+        "to": "fees"
+      }
+    ],
+    "right": [
+      {
+        "amount": 15,
+        "from": "operating",
+        "gen": 0,
+        "id": "rent",
+        "kind": "put",
+        "to": "reserve"
+      },
+      {
+        "amount": 3,
+        "from": "operating",
+        "gen": 1,
+        "id": "rent",
+        "kind": "put",
+        "to": "fees"
+      },
+      {
+        "amount": 7,
+        "from": "reserve",
+        "gen": 0,
+        "id": "water",
+        "kind": "put",
+        "to": "fees"
+      }
+    ]
+  }
+}

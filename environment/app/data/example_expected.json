@@ -1,0 +1,142 @@
+{
+  "final_balances": {
+    "fees": 7,
+    "operating": 100,
+    "reserve": -10
+  },
+  "snapshots": [
+    {
+      "balances": {
+        "fees": 0,
+        "operating": 100,
+        "reserve": -3
+      },
+      "committed": [],
+      "cut": [
+        0,
+        0
+      ],
+      "frontier": [
+        0,
+        0
+      ],
+      "withheld": []
+    },
+    {
+      "balances": {
+        "fees": 0,
+        "operating": 85,
+        "reserve": 12
+      },
+      "committed": [
+        {
+          "amount": 15,
+          "from": "operating",
+          "gen": 0,
+          "id": "rent",
+          "positions": [
+            1,
+            1
+          ],
+          "to": "reserve"
+        }
+      ],
+      "cut": [
+        1,
+        1
+      ],
+      "frontier": [
+        1,
+        1
+      ],
+      "withheld": []
+    },
+    {
+      "balances": {
+        "fees": 3,
+        "operating": 97,
+        "reserve": -3
+      },
+      "committed": [
+        {
+          "amount": 3,
+          "from": "operating",
+          "gen": 1,
+          "id": "rent",
+          "positions": [
+            2,
+            2
+          ],
+          "to": "fees"
+        }
+      ],
+      "cut": [
+        2,
+        2
+      ],
+      "frontier": [
+        2,
+        2
+      ],
+      "withheld": []
+    },
+    {
+      "balances": {
+        "fees": 0,
+        "operating": 100,
+        "reserve": -3
+      },
+      "committed": [],
+      "cut": [
+        3,
+        2
+      ],
+      "frontier": [
+        3,
+        2
+      ],
+      "withheld": [
+        {
+          "gen": 1,
+          "id": "rent",
+          "reason": "void"
+        }
+      ]
+    },
+    {
+      "balances": {
+        "fees": 7,
+        "operating": 100,
+        "reserve": -10
+      },
+      "committed": [
+        {
+          "amount": 7,
+          "from": "reserve",
+          "gen": 0,
+          "id": "water",
+          "positions": [
+            4,
+            3
+          ],
+          "to": "fees"
+        }
+      ],
+      "cut": [
+        4,
+        3
+      ],
+      "frontier": [
+        4,
+        3
+      ],
+      "withheld": [
+        {
+          "gen": 1,
+          "id": "rent",
+          "reason": "void"
+        }
+      ]
+    }
+  ]
+}
